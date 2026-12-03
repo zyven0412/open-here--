@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Surprise for Abell</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- MUSIC -->
+    <audio id="background-music" loop>
+        <source src="music/you-lany.mpeg" type="audio/mpeg">
+    </audio>
+
+    <!-- MUSIC BUTTON -->
+    <button id="music-button" class="music-button">
+        ♫ play the Music 
+    </button>
+
+
+    <!-- PAGE 1: ENVELOPE -->
+    <section id="page-envelope" class="page active">
+
+        <div class="content">
+
+            <p class="small-title">A special day for someone special</p>
+
+            <h1>A Little Surprise</h1>
+
+            <p>Something special is waiting for you ♡</p>
+
+            <img
+                src="img/amplop pink.jpeg"
+                alt="Pink Envelope"
+                class="envelope"
+                id="open-envelope"
+            >
+
+            <p class="instruction">
+                Click the envelope to open ♡
+            </p>
+
+        </div>
+
+    </section>
+
+<!-- PAGE 2: PIN -->
+<section id="page-pin" class="page">
+
+    <div class="content pin-content">
+
+        <h1>One Little Secret ♡</h1>
+
+        <p>Enter the secret code to continue</p>
+
+        <div class="pin-display" id="pin-display">
+    <span>○</span>
+    <span>○</span>
+    <span>○</span>
+    <span>○</span>
+</div>
+
+<input type="hidden" id="pin-input">
+
+        <div class="keypad">
+
+            <button class="key" data-number="1">1</button>
+            <button class="key" data-number="2">2</button>
+            <button class="key" data-number="3">3</button>
+
+            <button class="key" data-number="4">4</button>
+            <button class="key" data-number="5">5</button>
+            <button class="key" data-number="6">6</button>
+
+            <button class="key" data-number="7">7</button>
+            <button class="key" data-number="8">8</button>
+            <button class="key" data-number="9">9</button>
+
+            <button class="key delete" id="delete-pin">
+                Hapus
+            </button>
+
+            <button class="key" data-number="0">0</button>
+
+            <button class="key enter" id="check-pin">
+                Enter
+            </button>
+
+        </div>
+        <h6>Hint:Today 2✨3🎉0🎂1</h6>
+
+        <p id="pin-message"></p>
+
+    </div>
+
+</section>
+
+    <!-- PAGE 3: BIRTHDAY -->
+<section id="page-birthday" class="page">
+
+    <div class="content birthday-content">
+
+        <p class="small-title">A special day just for you ♡</p>
+
+        <h1>Happy Birthday, Abell!</h1>
+
+        <p class="birthday-subtitle">
+            Make a wish and let your dreams bloom ♡
+        </p>
+
+        <!-- ANIMATED CAKE -->
+        <div class="cake-scene">
+
+            <div class="cake">
+
+                <!-- CANDLES -->
+                <div class="candles">
+
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+
+                </div>
+
+                <!-- TOP TIER -->
+                <div class="cake-top">
+                    <div class="icing"></div>
+                    <span class="strawberry">♥</span>
+                    <span class="cake-heart">♡</span>
+                    <span class="strawberry">♥</span>
+                </div>
+
+                <!-- BOTTOM TIER -->
+                <div class="cake-bottom">
+                    <div class="bottom-icing"></div>
+                    <div class="cake-decoration">♡ ♡ ♡</div>
+                </div>
+
+                <!-- CAKE PLATE -->
+                <div class="cake-plate"></div>
+
+            </div>
+
+            <div class="cake-shadow"></div>
+
+        </div>
+
+        <p class="wish-text" id="wish-text">
+            I hope everything you wish for comes true, one by one.!
+        </p>
+
+        <button id="blow-candles">
+            Make a Wish ♡
+        </button>
+
+        <button id="to-memories">
+            Continue ♡
+        </button>
+
+    </div>
+
+</section>
+
+
+    <!-- PAGE 4: MEMORIES -->
+    <section id="page-memories" class="page">
+
+        <div class="content">
+
+            <h1>Our Little Memories</h1>
+
+            <p>Every moment is a little treasure ♡</p>
+
+            <div class="photo-container">
+                <img src="img/foto/foto1.jpg" alt="Memory photo" id="memory-photo">
+            </div>
+
+            <button id="next-photo">Next Photo ♡</button>
+
+            <button id="to-quotes">Read Little Quotes ♡</button>
+
+        </div>
+
+    </section>
+
+    <!-- PAGE 5: QUOTES -->
+<section id="page-quotes" class="page">
+
+    <div class="content quotes-content">
+
+        <p class="small-title">Little reminders for you ♡</p>
+
+        <h1>A Little Reminder</h1>
+
+        <div class="quote-card">
+
+            <span class="quote-decoration">❝</span>
+
+            <p id="quote-text">
+                You deserve all the happiness in the world.
+            </p>
+
+            <span class="quote-heart">♡</span>
+
+        </div>
+
+        <p id="quote-number">01 / 15</p>
+
+        <p class="quote-caption">
+            A little message, just for you ♡
+        </p>
+
+        <button id="to-letter">
+            Read My Letter ♡
+        </button>
+
+    </div>
+
+</section>
+
+<!-- PAGE 6: LETTER -->
+<section id="page-letter" class="page">
+    <div class="content letter-content">
+
+        <p class="small-title">A little surprise for you ♡</p>
+        <h1>A Letter For Abell</h1>
+
+        <p class="letter-instruction" id="letter-instruction">
+            Open your letter ♡
+        </p>
+        <div id="confetti-container"></div>
+
+        <div class="letter-scene" id="letter-scene">
+
+            <div class="letter-paper" id="letter-paper">
+
+                <h2>Happy Birthday, Abell! 🎂💗</h2>
+
+                <p>
+                    Selamat bertambah usia! Another year, another
+                    beautiful chapter of your life. Semoga di umur
+                    yang baru ini, kamu selalu dikelilingi hal-hal
+                    baik, orang-orang tulus, dan kebahagiaan yang
+                    nggak ada habisnya.
+                </p>
+
+                <p>
+                    I hope all your dreams come true, even the ones
+                    you haven't told anyone about. Semoga setiap
+                    langkah yang kamu ambil selalu dipermudah, semua
+                    harapanmu satu per satu terwujud, dan selalu ada
+                    alasan untuk tersenyum setiap harinya.
+                </p>
+
+                <p>
+                    Thank you for being yourself. Jangan lupa bahagia,
+                    jangan terlalu keras sama diri sendiri, and always
+                    remember that you deserve all the beautiful things
+                    in this world.
+                </p>
+
+                <p>
+                    Wishing you endless happiness, good health,
+                    and unforgettable memories.
+                    Stay happy, keep shining, and enjoy your
+                    special day!
+                </p>
+
+                <p>
+                    Once again, happy birthday, birthday girl!
+                </p>
+
+            </div>
+
+            <div class="letter-envelope-shape">
+                <div class="letter-envelope-back"></div>
+                <div class="letter-envelope-flap"></div>
+                <div class="letter-envelope-front"></div>
+                <div class="letter-envelope-heart">♥</div>
+            </div>
+
+        </div>
+
+        <button id="open-letter">Open Letter ♡</button>
+        <button id="to-ending" disabled>
+    One Last for you ♡
+</button>
+
+        <p class="letter-footer"> just for you ♡</p>
+
+    </div>
+</section>
+
+<!-- PAGE 7: ENDING -->
+<section id="page-ending" class="page">
+
+    <div class="content ending-content">
+
+        <p class="small-title">One last thing for you ♡</p>
+
+        <h1>The End...</h1>
+
+        <div class="ending-decoration">🎀 ✧ ♡ ✧ 🎀</div>
+
+        <p>
+            And that's the end of this little surprise!
+        </p>
+
+        <p>
+            I hope this little website brings a smile
+            to your face, just like you deserve.
+        </p>
+
+        <p>
+            May this new chapter bring you countless
+            reasons to be happy, beautiful memories,
+            and dreams that slowly come true.
+        </p>
+
+        <button id="final-hug">
+            end -> 
+        </button>
+
+        <div id="final-popup" class="final-popup">
+
+    <div class="popup-card">
+
+        <div class="popup-decoration">🎀 ♡ 🎀</div>
+
+        <h2>One Last Hug!</h2>
+
+        <p>
+            You reached the end!
+            Don't forget to smile today,
+            birthday girl. ♡
+        </p>
+
+        <p>
+            You deserve all the beautiful things
+            this world has to offer.
+        </p>
+
+        <div class="popup-heart">♡</div>
+
+        <button id="close-popup">Close ♡</button>
+
+    </div>
+
+</div>
+        <p id="final-message" class="final-message"></p>
+
+    </div>
+
+</section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
