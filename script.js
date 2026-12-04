@@ -34,38 +34,52 @@ envelope.addEventListener("click", async () => {
 
     showPage("page-pin");
 
-    if (music.paused) {
+    if (music && music.paused) {
+
         try {
             await music.play();
-            musicButton.textContent = "♫ Music ON";
+
+            if (musicButton) {
+                musicButton.textContent = "♫ Music ON";
+            }
+
         } catch (error) {
-            musicButton.textContent = "♫ Play Music";
+
+            if (musicButton) {
+                musicButton.textContent = "♫ Play Music";
+            }
+
             console.log("Musik belum bisa diputar:", error);
         }
     }
 
 });
 
-musicButton.addEventListener("click", async () => {
+// Tombol musik hanya aktif jika tersedia di HTML
+if (musicButton && music) {
 
-    if (music.paused) {
+    musicButton.addEventListener("click", async () => {
 
-        try {
-            await music.play();
-            musicButton.textContent = "♫ Music ON";
-        } catch (error) {
-            console.log("Musik gagal diputar:", error);
+        if (music.paused) {
+
+            try {
+                await music.play();
+                musicButton.textContent = "♫ Music ON";
+
+            } catch (error) {
+                console.log("Musik gagal diputar:", error);
+            }
+
+        } else {
+
+            music.pause();
+            musicButton.textContent = "♫ Music OFF";
+
         }
 
-    } else {
+    });
 
-        music.pause();
-        musicButton.textContent = "♫ Music OFF";
-
-    }
-
-});
-
+}
 
 /* =================================
    3. PIN KEYPAD
@@ -200,20 +214,98 @@ const photos = [
 ];
 
 let currentPhoto = 0;
+let isChangingPhoto = false;
 
 const memoryPhoto = document.getElementById("memory-photo");
 
-function nextPhoto() {
+// Optimasi gambar untuk HP
+memoryPhoto.loading = "eager";
+memoryPhoto.decoding = "async";
 
-    currentPhoto++;
+// Menyimpan foto yang sudah dimuat
+const photoCache = new Map();
 
-    if (currentPhoto >= photos.length) {
-        currentPhoto = 0;
+function preloadPhoto(index) {
+
+    if (photoCache.has(index)) {
+        return photoCache.get(index);
     }
 
-    memoryPhoto.src = photos[currentPhoto];
+    const promise = new Promise((resolve, reject) => {
+
+        const image = new Image();
+
+        image.onload = () => resolve(image);
+
+        image.onerror = () => {
+            reject(new Error("Gagal memuat: " + photos[index]));
+        };
+
+        image.src = photos[index];
+
+    });
+
+    photoCache.set(index, promise);
+
+    return promise;
+}
+
+// Siapkan foto pertama dan kedua lebih awal
+preloadPhoto(0).catch(console.error);
+preloadPhoto(1).catch(console.error);
+
+// Pergantian foto
+async function nextPhoto() {
+
+    if (isChangingPhoto) return;
+
+    isChangingPhoto = true;
+
+    const nextIndex = (currentPhoto + 1) % photos.length;
+
+    try {
+
+        // Tunggu sampai foto berikutnya selesai dimuat
+        const loadedImage = await preloadPhoto(nextIndex);
+
+        // Ganti foto setelah siap
+        memoryPhoto.src = loadedImage.src;
+
+        currentPhoto = nextIndex;
+
+        // Siapkan foto selanjutnya
+        const followingIndex =
+            (currentPhoto + 1) % photos.length;
+
+        preloadPhoto(followingIndex).catch(console.error);
+
+    } catch (error) {
+
+        console.error(error);
+
+    } finally {
+
+        isChangingPhoto = false;
+
+    }
 
 }
+
+// Tombol Next Photo
+document.getElementById("next-photo")
+    .addEventListener("click", nextPhoto);
+
+// Otomatis setiap 3 detik
+setInterval(() => {
+
+    if (
+        document.getElementById("page-memories")
+            .classList.contains("active")
+    ) {
+        nextPhoto();
+    }
+
+}, 3000);
 
 
 /* TOMBOL NEXT PHOTO */
